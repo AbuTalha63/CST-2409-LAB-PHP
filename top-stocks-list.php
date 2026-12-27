@@ -1,10 +1,9 @@
 <?php
-// Developer: Usman, Muhammad
+// Developer: Usman, Muhammad | GitHub: @AbuTalha63
 $name = "Usman, Muhammad";
 $email = "Muhammad.Usman61@login.cuny.edu";
 $course = "CST-2409";
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
