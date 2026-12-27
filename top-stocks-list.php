@@ -15,14 +15,23 @@ $course = "CST-2409";
     <link rel="stylesheet" href="./resources/css/format.css">
 </head>
 
+<?php
+$limit = $_GET['limit'] ?? 20;
+?>
+
 <body>
     <h1 style="text-align: center;">Introduction to options as of <?= date("Y-m-d") ?>
         <br> with the following stocks <br> by: <?= $name ?> | <?= $email ?>
     </h1>
 
+    <form>
+        <label for="stock-input">Number of Stocks to Display: </label>
+        <input type="number" id="stock-input" name="limit" value= <?= $limit ?> min="1" max="1000">
+        <input type="submit" value="Update">
+        <br>
+    </form>
+
     <?php
-    $limit = $_GET['booboo'] ?? 20;
-    
     $length = 0;
     $stocks = array();
     $handle = fopen("./data/stocks.csv", "r");
@@ -32,10 +41,6 @@ $course = "CST-2409";
 
     $imageExpensive = "./resources/images/expensive-moneybag.png";
     $htmlExpensive = "<img src='$imageExpensive' alt='Expensive Stock' title='Expensive Stock' class='expensive' />";
-
-    
-
-
 
     while (($row = fgetcsv($handle)) !== FALSE) {
         if ($count == 0) { //header row skip
@@ -48,7 +53,7 @@ $course = "CST-2409";
             2 = Commpany Name
             9 = Market cap in billions
         */
-        
+
         $rank = $row[0];
         $sup = "<sup>" . ($rank) . "</sup>";
         $currentStockSymbol = $row[1];
